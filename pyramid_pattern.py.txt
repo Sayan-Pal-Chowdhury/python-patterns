@@ -1,0 +1,50 @@
+Problem statement
+Shyam is working for a construction company tasked with designing a unique layout for a building’s floors. He wondered if such a building could be possible, where each floor will have a specific number of rooms.
+
+The number of rooms decreases as he moves up the building and also decreases symmetrically as he moves down from Ground floor towards the Basement, resembling a pyramid shape.
+
+
+
+Given the height of the building (denoted by n), and the number of floors is n, Shyam needs to create a design plan that shows the number of rooms on each floor.
+
+
+
+On the Ground floor, there will be n rooms.
+On the first floor (above & below the Ground Floor), there will be n-1 rooms, and so on.
+Once he reaches the topmost floor and the bottommost floor (the n-th floor), the number of room is 1.
+The output should display the floor layout in a pyramid-like structure, where each row represents a floor, and the number of rooms on that floor is represented by the floor number.
+
+Detailed explanation ( Input/output format, Notes, Images )
+Sample Input 1:
+5
+
+Sample Output 1:
+Output:
+
+1
+22
+333
+4444
+55555
+4444
+333
+22
+1
+
+
+Constraints:
+3 <= n <= 9
+
+Time Limit: 2 sec
+
+SOLUTION:
+# Write your code here
+n = int(input())
+
+# Upper half
+for i in range(1, n + 1):
+    print(" " * (2 * (n - i)) + ((str(i) + " ") * i).strip())
+
+# Lower half
+for i in range(n - 1, 0, -1):
+    print(" " * (2 * (n - i)) + ((str(i) + " ") * i).strip())
